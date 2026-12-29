@@ -1,59 +1,72 @@
 {
-  "name": "mailwoman-reso",
-  "version": "0.1.0",
-  "description": "Zero-dependency RESO Data Dictionary 2.0 Property address mapper for Mailwoman parse and geocode outputs",
-  "keywords": [
-    "mailwoman",
-    "reso",
-    "reso-data-dictionary",
-    "mls",
-    "proptech",
-    "real-estate",
-    "address-parsing",
-    "geocoding",
-    "postal-address",
-    "typescript"
-  ],
-  "license": "MIT",
-  "homepage": "https://mailwoman.post",
-  "author": {
-    "name": "Teffen Ellis",
-    "email": "teffen@sister.software"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mailwoman/mailwoman-reso.git"
-  },
-  "bugs": {
-    "url": "https://github.com/mailwoman/mailwoman-reso/issues"
-  },
-  "type": "module",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
-  "engines": {
-    "node": ">=20"
-  },
-  "sideEffects": false,
-  "scripts": {
-    "clean": "node -e \"import('node:fs').then((fs) => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.test-dist', { recursive: true, force: true }); })\"",
-    "typecheck": "tsc --noEmit",
-    "build": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\" && tsc -p tsconfig.build.json",
-    "test": "node -e \"import('node:fs').then((fs) => fs.rmSync('.test-dist', { recursive: true, force: true }))\" && tsc -p tsconfig.test.json && node --test .test-dist/test/*.test.js",
-    "prepublishOnly": "npm run typecheck && npm run build && npm test"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.9.2"
-  }
+	"name": "mailwoman-reso",
+	"version": "0.1.0",
+	"description": "Zero-dependency RESO Data Dictionary 2.0 Property address mapper for Mailwoman parse and geocode outputs",
+	"keywords": [
+		"address-parsing",
+		"geocoding",
+		"mailwoman",
+		"mls",
+		"postal-address",
+		"proptech",
+		"real-estate",
+		"reso",
+		"reso-data-dictionary",
+		"typescript"
+	],
+	"homepage": "https://mailwoman.post",
+	"bugs": {
+		"url": "https://github.com/mailwoman/mailwoman-reso/issues"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "Teffen Ellis",
+		"email": "teffen@sister.software"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/mailwoman/mailwoman-reso.git"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\" && tsc -p tsconfig.build.json",
+		"clean": "node -e \"import('node:fs').then((fs) => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.test-dist', { recursive: true, force: true }); })\"",
+		"fix:oxlint": "oxlint --fix",
+		"format": "oxfmt .",
+		"lint": "run-s lint:oxlint lint:oxfmt",
+		"lint:fix": "run-s fix:oxlint format",
+		"lint:oxfmt": "oxfmt --check .",
+		"lint:oxlint": "oxlint",
+		"prepublishOnly": "run-s typecheck lint build test",
+		"test": "node -e \"import('node:fs').then((fs) => fs.rmSync('.test-dist', { recursive: true, force: true }))\" && tsc -p tsconfig.test.json && node --test .test-dist/test/*.test.js",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@sister.software/oxfmt-config": "^15.1.1",
+		"@sister.software/oxlint-config": "^15.1.1",
+		"@types/node": "^22.0.0",
+		"npm-run-all": "^4.1.5",
+		"oxfmt": "0.83.0",
+		"oxlint": "1.98.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"typescript": "^7.1.2"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"packageManager": "yarn@4.19.0"
 }
