@@ -1,6 +1,6 @@
 {
 	"name": "mailwoman-reso",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Zero-dependency RESO Data Dictionary 2.0 Property address mapper for Mailwoman parse and geocode outputs",
 	"keywords": [
 		"address-parsing",
